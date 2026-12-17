@@ -5,7 +5,12 @@ description = "Local text-to-speech on macOS via MLX-Audio (Kokoro-82M)."
 requires-python = ">=3.10"
 dependencies = [
     "mlx-audio>=0.5",
-    "misaki[en]>=0.9",
+    "misaki>=0.9",
+    # misaki[en] minus spacy-curated-transformers, which pulls in torch for the unused trf G2P
+    "num2words",
+    "spacy",
+    "phonemizer-fork",
+    "espeakng-loader",
     "numpy",
 ]
 

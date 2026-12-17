@@ -19,6 +19,8 @@ speak "hello world"
 The first run downloads Kokoro-82M plus the misaki/spaCy English model (a few GB, cached under
 `~/.cache/huggingface`), so it takes a few minutes once. Everything after that runs offline.
 
+Existing checkouts: `rm -rf .venv` and rerun the setup to drop torch.
+
 ```bash
 speak -j af_heart:"Hello there" -j am_michael:"And here's the reply" -d out/   # two voices to files
 speak-serve                                                                   # stream to apps on 127.0.0.1:7333
