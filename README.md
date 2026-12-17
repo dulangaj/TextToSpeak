@@ -19,6 +19,9 @@ speak "hello world"
 The first run downloads Kokoro-82M plus the misaki/spaCy English model (a few GB, cached under
 `~/.cache/huggingface`), so it takes a few minutes once. Everything after that runs offline.
 
+Upgrading an existing checkout: recreate `.venv` (`rm -rf .venv` and rerun the setup commands above) to shed
+`torch` and its transitive dependencies; `pip install -e .` alone leaves previously installed packages behind.
+
 ```bash
 speak -j af_heart:"Hello there" -j am_michael:"And here's the reply" -d out/   # two voices to files
 speak-serve                                                                   # stream to apps on 127.0.0.1:7333
