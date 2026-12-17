@@ -59,7 +59,7 @@ To isolate packaging changes from RNG and GPU reduction order, all 5 reference l
 | `04_numbers_am_michael` | `am_michael` | 481,244 | `22ee201e82208985441e9593d8d59692a85c7a50670d358d2449f1ff3f2998ba` | exact match | 0 / 240,600 | exact match |
 | `05_oov_bm_george` | `bm_george` | 192,044 | `b4bbed7a46c8657fbaa7fd12996b3fb0db24299de53a14c9039a5706512f7b40` | exact match | 0 / 96,000 | exact match |
 
-- Constrained A/B (`spacy==3.8.16`, `thinc==8.3.13`, `mlx==0.32.2`, `mlx-audio==0.5.6`, minus `torch` and `curated-*`): 5/5 WAV files match baseline byte-for-byte by SHA-256 (0 of 564,000 samples differ).
+- Constrained A/B (`spacy==3.8.16`, `thinc==8.3.13`, `mlx==0.32.2`, `mlx-audio==0.5.6`, minus `torch` and `curated-*`; a throwaway venv deleted after the run): 5/5 WAV files match baseline byte-for-byte by SHA-256 (0 of 564,000 samples differ).
 - Fresh unconstrained (`spacy==3.8.21`, `thinc==10.0.0`, `mlx==0.32.5`, `mlx-audio==0.6.12`): 5/5 WAV byte lengths and 5/5 G2P phoneme strings match baseline identically, confirming `spacy` does not need a version pin. Seeded CPU WAV hashes differ from baseline because `mlx-audio 0.6.12` changed `istftnet.py` (`AdaINResBlock1` now uses fused `mx.fast.layer_norm` + compiled `_affine_snake`) and `mlx` upgraded to `0.32.5` (including on `03_es_ef_dora`, which bypasses spaCy entirely).
 
 ## Remaining large dependencies (possible future work)
